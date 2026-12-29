@@ -260,6 +260,22 @@ function adaptivePreview(video, reducedMotion) {
           resolve();
         };
         document.head.append(js);
+        // Fetch small metadata files in parallel with the player.
+        // Leave the first video fragment uncached for a real bandwidth measurement.
+        if (!document.hidden && !location.hash) {
+          for (const file of [
+            "master.m3u8",
+            "240/index.m3u8",
+            "240/init.mp4",
+          ]) {
+            const preload = document.createElement("link");
+            preload.rel = "preload";
+            preload.as = "fetch";
+            preload.crossOrigin = "anonymous";
+            preload.href = "epic-ii/" + file;
+            document.head.append(preload);
+          }
+        }
       });
   return library.then(() => start);
 }
