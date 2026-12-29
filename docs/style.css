@@ -78,7 +78,6 @@ button {
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
   transition:
-    color 0.2s,
     background 0.2s,
     transform 0.23s,
     box-shadow 0.23s,
@@ -125,7 +124,7 @@ h2 {
 .scenery {
   position: absolute;
   inset: 0 0 auto;
-  height: clamp(710px, 57vw, 990px);
+  height: clamp(650px, 53vw, 820px);
   overflow: hidden;
   z-index: -1;
   pointer-events: none;
@@ -144,7 +143,7 @@ h2 {
 .scenery::after {
   background:
     linear-gradient(#e5f3ffb0, #f1f7ff1f 64%, var(--bg) 100%),
-    radial-gradient(ellipse 46% 40% at 50% 38%, #f8fbffed, transparent);
+    linear-gradient(90deg, #f8fbfff2, transparent 77%);
 }
 .night .scenery {
   background: #060a17;
@@ -154,13 +153,15 @@ h2 {
   background-position: 50% 40%;
 }
 .night .scenery::after {
-  background: linear-gradient(
-    #06081894,
-    #08091d38 40%,
-    #0b072528 58%,
-    #07081505 72%,
-    var(--bg) 99%
-  );
+  background:
+    linear-gradient(90deg, #060818be, transparent 75%),
+    linear-gradient(
+      #06081894,
+      #08091d38 40%,
+      #0b072528 58%,
+      #07081505 72%,
+      var(--bg) 99%
+    );
 }
 .night .stars {
   background:
@@ -284,13 +285,48 @@ footer svg {
   display: block;
 }
 .hero {
-  text-align: center;
-  padding-top: clamp(42px, 4vw, 74px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.26fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 72px);
+  padding-block: clamp(42px, 5.5vw, 100px) clamp(94px, 11vw, 176px);
+  width: min(1290px, 91%);
 }
+.intro {
+  min-width: 0;
+}
+.film {
+  background: #050711;
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 1px var(--rim),
+    0 18px 58px -9px #03071261,
+    0 4px 9px #0a0e2226;
+  position: relative;
+}
+#overview {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  border-radius: inherit;
+}
+#overview:focus-visible {
+  outline: 3px solid #938aff;
+  outline-offset: 5px;
+}
+#overview:fullscreen {
+  border-radius: 0;
+  height: 100%;
+}
+.mast {
+  width: min(1290px, 91%);
+}
+
 .version {
   gap: 9px;
   padding: 4px 11px 4px 4px;
-  margin: 0 auto 24px;
+  margin: 0 0 20px;
   width: max-content;
   border-radius: 24px;
   background: var(--veil);
@@ -315,7 +351,7 @@ footer svg {
   box-shadow: inset 0 0 0 1px var(--quiet);
 }
 h1 {
-  font-size: clamp(44px, 5.05vw, 79px);
+  font-size: clamp(38px, 4.16vw, 61px);
   font-weight: 790;
   line-height: 1.16;
   letter-spacing: -0.043em;
@@ -332,18 +368,18 @@ h1 em {
   background-image: linear-gradient(114deg, #b9caff 3%, #dac0ff 49%, #ffccbc);
 }
 .hero p {
-  font-size: clamp(17px, 1.38vw, 20px);
-  max-width: 620px;
-  margin: 21px auto 30px;
+  font-size: clamp(16px, 1.26vw, 19px);
+  max-width: 415px;
+  margin: 21px 0 30px;
   line-height: 1.55;
   color: #273952;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 .night .hero p {
   color: #e2e4f2;
 }
 .actions {
-  justify-content: center;
+  justify-content: flex-start;
   gap: 14px;
 }
 .actions > *,
@@ -367,18 +403,6 @@ h1 em {
   width: 19px;
   height: 19px;
 }
-.secondary {
-  background: var(--veil);
-  backdrop-filter: blur(18px);
-  box-shadow: inset 0 0 0 1px var(--rule);
-}
-.night .secondary {
-  box-shadow: inset 0 0 0 1px var(--rim);
-  background: #11142952;
-}
-.secondary svg {
-  width: 21px;
-}
 .actions > *:hover,
 .primary:hover:not(:disabled) {
   transform: translateY(-3px);
@@ -394,7 +418,7 @@ h1 em {
   margin-top: 16px;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 11px;
   font-size: 13px;
   font-weight: 600;
@@ -411,10 +435,35 @@ h1 em {
   border-radius: 50%;
 }
 .gallery {
-  width: min(1040px, 84%);
-  text-align: center;
-  padding-top: 50px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(32px, 5vw, 72px);
+  padding-top: clamp(36px, 5vw, 84px);
+  width: min(1290px, 91%);
 }
+.showcase {
+  grid-column: 1;
+  grid-row: 1/3;
+  align-self: center;
+}
+.gallery .modes {
+  grid-column: 2;
+  align-self: end;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin: clamp(18px, 4.5vw, 68px) 0 0 -8px;
+}
+.gallery .modes button {
+  font-size: clamp(13px, 1.03vw, 15px);
+  gap: 6px;
+  padding: 10px 8px;
+}
+.gallery .desc {
+  grid-column: 2;
+  margin: 24px 0 0;
+}
+
 .showcase {
   border: 1px solid var(--rim);
   padding: 9px;
@@ -823,23 +872,6 @@ dialog::backdrop {
   text-wrap: balance;
   margin: 14px auto 0;
 }
-#demo {
-  background: #131420;
-  color: white;
-  width: min(95vw, 1040px, 135dvh);
-}
-#demo video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  max-height: calc(95dvh - 100px);
-  background: black;
-  border-radius: 8px;
-}
-#demo video:fullscreen {
-  max-height: none;
-  border-radius: 0;
-}
 @keyframes enter {
   from {
     opacity: 0;
@@ -847,7 +879,8 @@ dialog::backdrop {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero > * {
+  .intro > *,
+  .film {
     animation: enter 0.55s both;
   }
   .hero h1 {
@@ -883,9 +916,7 @@ dialog::backdrop {
   .utilities {
     gap: 14px;
   }
-  .gallery {
-    width: 91%;
-  }
+
   .actions > * {
     padding-inline: 16px;
     font-size: 15px;
@@ -903,6 +934,96 @@ dialog::backdrop {
   }
   .scenery {
     height: 660px;
+  }
+}
+@media (max-width: 1100px) {
+  .gallery {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 820px;
+    text-align: center;
+  }
+  .gallery .modes {
+    margin: 0 auto 22px;
+    justify-content: center;
+    flex-wrap: nowrap;
+  }
+  .gallery .desc {
+    order: 3;
+    margin: 26px auto 0;
+  }
+  .gallery .showcase {
+    width: 100%;
+  }
+  .gallery .modes button {
+    gap: 8px;
+    padding: 10px 16px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 940px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 36px;
+    padding-block: 36px 44px;
+  }
+  .version {
+    margin-inline: auto;
+  }
+  .hero small,
+  .hero .actions {
+    justify-content: center;
+  }
+  .hero p {
+    margin-inline: auto;
+    max-width: 525px;
+    text-wrap: balance;
+  }
+  .film {
+    width: min(100%, 718px);
+  }
+  h1 {
+    font-size: clamp(38px, 5.2vw, 52px);
+  }
+  .scenery {
+    height: 800px;
+  }
+  .night .scenery::after {
+    background: linear-gradient(
+      #070b187a,
+      #070b1877 52%,
+      transparent 71%,
+      var(--bg) 99%
+    );
+  }
+}
+@media (min-width: 561px) and (max-width: 940px) {
+  .hero {
+    gap: 26px;
+    padding-top: 18px;
+  }
+  .version {
+    margin-bottom: 15px;
+  }
+  .hero p {
+    margin-block: 16px 21px;
+  }
+  .hero small {
+    margin-top: 12px;
+  }
+  .night .scenery::after {
+    background: linear-gradient(
+      #06071a40,
+      #070b18ad 55%,
+      #070b1838 79%,
+      var(--bg) 99%
+    );
+  }
+  .film {
+    width: min(100%, 700px, 83svh);
   }
 }
 @media (max-width: 790px) {
@@ -951,7 +1072,7 @@ dialog::backdrop {
     gap: 24px;
   }
   h1 {
-    font-size: clamp(41px, 7.7vw, 58px);
+    font-size: clamp(41px, 7.15vw, 49px);
     line-height: 1.1;
   }
   h1 em {
@@ -964,7 +1085,7 @@ dialog::backdrop {
     height: 650px;
   }
   #tabs button,
-  .modes button {
+  .gallery .modes button {
     font-size: 14px;
     padding: 9px 12px;
   }
@@ -980,6 +1101,20 @@ dialog::backdrop {
   }
   .caption {
     font-size: 14px;
+  }
+}
+@media (min-width: 700px) and (max-width: 940px) and (max-height: 870px) {
+  .hero h1 {
+    font-size: 4.9vw;
+  }
+  .hero em {
+    display: inline;
+  }
+  .hero {
+    gap: 21px;
+  }
+  .film {
+    width: min(100%, 700px, 87svh);
   }
 }
 @media (max-width: 560px) {
@@ -1010,7 +1145,9 @@ dialog::backdrop {
     height: 36px;
   }
   .hero {
-    padding-top: 32px;
+    padding-top: 20px;
+    gap: 28px;
+    padding-bottom: 34px;
   }
   h1 {
     font-size: clamp(32px, 9.65vw, 54px);
@@ -1025,7 +1162,7 @@ dialog::backdrop {
     display: none;
   }
   .hero p {
-    text-wrap: balance;
+    text-wrap: pretty;
   }
   .hero small {
     margin-top: 13px;
@@ -1041,7 +1178,7 @@ dialog::backdrop {
     height: 50px;
   }
   .scenery {
-    height: 676px;
+    height: 680px;
   }
   .night .scenery::before {
     background-position: center bottom;
@@ -1082,17 +1219,22 @@ dialog::backdrop {
   .frame span svg {
     width: 15px;
   }
-  .modes {
-    margin-top: 20px;
+  .gallery .modes {
+    width: 100%;
+    margin-bottom: 17px;
+    gap: 3px;
   }
-  .modes button {
+  .film {
+    border-radius: 10px;
+  }
+  .gallery .modes button {
     flex: 1;
     flex-direction: column;
     gap: 7px;
     padding: 9px 3px;
     font-size: clamp(11px, 3.2vw, 14px);
   }
-  .desc {
+  .gallery .desc {
     margin-top: 24px;
     padding: 0 12px;
   }

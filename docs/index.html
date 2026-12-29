@@ -20,8 +20,8 @@
       crossorigin
     />
     <script src="theme.js?v=general212"></script>
-    <link rel="stylesheet" href="style.css?v=epic1" />
-    <script defer src="app.js?v=epic1"></script>
+    <link rel="stylesheet" href="style.css?v=inline2" />
+    <script defer src="app.js?v=inline2"></script>
     <script defer src="feedback.js?v=general212"></script>
   </head>
   <body id="top">
@@ -146,95 +146,67 @@
     </header>
     <main>
       <section class="wrap hero" aria-labelledby="title">
-        <a
-          class="version"
-          href="https://github.com/ProVisioApp/provisioapp.github.io/releases/tag/v2.1.3"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span>v2.1.3</span>Що нового
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.85"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="m9 6 6 6-6 6" />
-          </svg>
-        </a>
-        <h1 id="title">Презентації для <em>богослужінь</em></h1>
-        <p>
-          Виводьте на екран пісні, біблійні вірші й відео.<br />
-          Керуйте показом із ноутбука навіть без інтернету.
-        </p>
-        <div class="actions">
+        <div class="intro">
           <a
-            class="primary download"
-            href="https://github.com/ProVisioApp/provisioapp.github.io/releases/download/v2.1.3/ProVisio-Setup-2.1.3-x64.exe"
-            ><svg viewBox="0 0 20 20" aria-hidden="true">
-              <path
-                fill="currentColor"
-                d="M1 1h8.3v8.3H1zm9.7 0H19v8.3h-8.3zM1 10.7h8.3V19H1zm9.7 0H19V19h-8.3z"
-              />
-            </svg>
-            Завантажити для Windows</a
+            class="version"
+            href="https://github.com/ProVisioApp/provisioapp.github.io/releases/tag/v2.1.3"
+            target="_blank"
+            rel="noopener noreferrer"
           >
-          <button class="secondary" id="sample">
+            <span>v2.1.3</span>Що нового
             <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
+              width="20"
+              height="20"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.8"
+              stroke-width="1.85"
               stroke-linecap="round"
               stroke-linejoin="round"
-              class="lucide lucide-circle-play"
               aria-hidden="true"
             >
-              <path
-                d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"
-              ></path>
-              <circle cx="12" cy="12" r="10"></circle>
+              <path d="m9 6 6 6-6 6" />
             </svg>
-            Переглянути відео
-          </button>
+          </a>
+          <h1 id="title">Презентації для <em>богослужінь</em></h1>
+          <p>
+            Показуйте в залі слова пісень, біблійні вірші й відео. Керуйте
+            показом із ноутбука навіть без інтернету.
+          </p>
+          <div class="actions">
+            <a
+              class="primary download"
+              href="https://github.com/ProVisioApp/provisioapp.github.io/releases/download/v2.1.3/ProVisio-Setup-2.1.3-x64.exe"
+              ><svg viewBox="0 0 20 20" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M1 1h8.3v8.3H1zm9.7 0H19v8.3h-8.3zM1 10.7h8.3V19H1zm9.7 0H19V19h-8.3z"
+                />
+              </svg>
+              Завантажити для Windows</a
+            >
+          </div>
+          <small>Windows x64 <i></i> 115 МБ <i></i> Безкоштовно</small>
         </div>
-        <small>Windows x64 <i></i> 115 МБ <i></i> Безкоштовно</small>
+        <div class="film">
+          <video
+            id="overview"
+            controls
+            muted
+            playsinline
+            preload="none"
+            width="1920"
+            height="1080"
+            poster="epic-cover.jpg"
+            src="ProVisio-Epic-30s.mp4"
+            aria-label="Як виглядає показ у ProVisio, 30 секунд"
+          >
+            <a href="ProVisio-Epic-30s.mp4">Відео про ProVisio</a>
+          </video>
+        </div>
       </section>
 
       <section id="features" class="gallery wrap" aria-label="Огляд програми">
-        <div class="showcase">
-          <button class="frame" aria-label="Збільшити знімок програми">
-            <img
-              src="slides.png?v=general212"
-              alt="Показ пісні у ProVisio"
-              width="1440"
-              height="910"
-              fetchpriority="high"
-            />
-            <span
-              ><svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.85"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" /></svg
-            ></span>
-          </button>
-        </div>
         <div class="modes" role="group" aria-label="Вікна програми">
           <button aria-pressed="true">
             <svg
@@ -319,10 +291,34 @@
         <div class="desc" aria-live="polite">
           <h2>Від куплету до приспіву</h2>
           <p>
-            Розставте пісні в порядку служіння. Перемикайте слайди стрілками або
-            задайте час для автопоказу. На екрані в залі видно лише вибраний
-            слайд.
+            Додайте пісні до плейлиста в тому порядку, у якому їх співатимуть.
+            Перемикайте слайди стрілками або задайте інтервал для автопоказу.
           </p>
+        </div>
+        <div class="showcase">
+          <button class="frame" aria-label="Збільшити знімок програми">
+            <img
+              src="slides.png?v=general212"
+              alt="Показ пісні у ProVisio"
+              width="1440"
+              height="910"
+              loading="lazy"
+            />
+            <span
+              ><svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" /></svg
+            ></span>
+          </button>
         </div>
       </section>
 
@@ -395,7 +391,7 @@
                   aria-hidden="true"
                 >
                   <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg></a
-              >. Залиште ту саму папку. Видаляти програму не потрібно.
+              >. Виберіть ту саму папку. Видаляти програму не потрібно.
             </p>
             <p>
               Щоб зберегти бібліотеку й налаштування, залиште «Чисте
@@ -417,8 +413,7 @@
             </div>
           </div>
           <figcaption>
-            На ноутбуці ви бачите всі слайди. Глядачі бачать лише той, який ви
-            вибрали.
+            На ноутбуці видно всі слайди, а в залі лише той, який ви вибрали.
           </figcaption>
         </figure>
       </section>
@@ -443,20 +438,21 @@
             </p>
           </details>
           <details>
-            <summary>Як прибрати показ з екрана?</summary>
+            <summary>Як очистити екран і вимкнути музику?</summary>
             <p>
-              F1 прибирає слайд, F2 — медіа, F3 — музику, F4 — таймер, F5 — біблійний уривок. Натисніть F6, щоб прибрати все.
-              Якщо ви закріпили фон паузи, перше натискання покаже його, а друге
-              очистить екран.
+              Натисніть F6, щоб очистити екран і вимкнути звук. Окремо можна
+              прибрати слайд (F1), фото чи відео (F2), музику (F3), таймер (F4)
+              або біблійний уривок (F5). Якщо ви закріпили фон паузи, перше
+              натискання F6 покаже його, а друге очистить екран.
             </p>
           </details>
           <details>
             <summary>Що буде, якщо відкласти оновлення?</summary>
             <p>
-              «Пізніше» нагадає про оновлення під час наступного запуску з
-              інтернетом. «Пропустити версію» прибере нагадування до виходу
-              наступної версії. У меню «Довідка» можна перевірити оновлення
-              вручну.
+              Якщо натиснете «Пізніше», ProVisio знову запропонує оновлення під
+              час наступного запуску з інтернетом. Якщо виберете «Пропустити
+              версію», нагадування з’явиться, коли вийде наступна версія. У меню
+              «Довідка» можна перевірити оновлення вручну.
             </p>
           </details>
           <details>
@@ -470,8 +466,9 @@
           <details id="integrity">
             <summary>Як перевірити інсталятор?</summary>
             <p>
-              Відкрийте PowerShell у папці завантажень і виконайте команду
-              <code>Get-FileHash .\ProVisio-Setup-2.1.3-x64.exe</code>Значення
+              Відкрийте PowerShell у папці завантажень. Скопіюйте й виконайте цю
+              команду.
+              <code>Get-FileHash .\ProVisio-Setup-2.1.3-x64.exe</code> Значення
               SHA-256 має збігатися з наведеним нижче.
               <code id="hash"
                 >c50c2aeff191b9260fa9def16400fdf3c675322ee6f31f2ed5356528f87a3db1</code
@@ -590,32 +587,6 @@
           <path d="M12 20V4M5 11l7-7 7 7" /></svg
       ></a>
     </footer>
-    <dialog id="demo" aria-label="Відео про ProVisio">
-      <div class="bar">
-        <b>ProVisio · 30 с</b
-        ><button class="close" aria-label="Закрити">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="lucide lucide-x"
-            aria-hidden="true"
-          >
-            <path d="M18 6 6 18"></path>
-            <path d="m6 6 12 12"></path>
-          </svg>
-        </button>
-      </div>
-      <video controls playsinline preload="none" poster="epic-cover.jpg"
-        data-src="ProVisio-Epic-30s.mp4" aria-label="Презентації для церкви">
-      </video>
-    </dialog>
     <dialog id="viewer" aria-label="Огляд програми">
       <div class="bar">
         <div id="tabs"></div>

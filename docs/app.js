@@ -27,12 +27,12 @@ const modes = [
   [
     "bible",
     "Кілька віршів на екрані",
-    "Знайдіть книгу за назвою й виберіть вірші з Ctrl або Shift. Розмір тексту підлаштується під екран. Стрілки перемикають вірші. Подвійний клік в історії повертає уривок на екран.",
+    "Введіть назву книги. Затисніть Ctrl, щоб вибрати окремі вірші, або Shift для кількох поспіль. Текст підлаштується під екран. Гортайте вірші стрілками. Щоб знову показати уривок, двічі клацніть його в історії.",
   ],
   [
     "timer",
     "Відлік до початку служіння",
-    "Задайте тривалість відліку, виберіть розмір цифр і розташуйте таймер у центрі або в куті екрана. Коли залишається менше години, видно тільки хвилини й секунди. На нулі відлік зупиняється.",
+    "Вкажіть, скільки часу залишилося до початку. Виберіть розмір цифр і місце для таймера в центрі або в куті екрана. Якщо до початку менше години, видно лише хвилини й секунди. На нулі таймер зупиниться.",
   ],
 ];
 const viewer = $("#viewer"),
@@ -72,6 +72,7 @@ for (const group of [tabs, mainTabs]) {
   );
 }
 function show(i) {
+  video.pause();
   select(i, true);
   viewer.showModal();
   tabs.children[i].focus({ preventScroll: true });
@@ -134,23 +135,46 @@ window.addEventListener("hashchange", expandFAQ);
 $('a[href="#integrity"]').onclick = () => {
   $("#integrity").open = true;
 };
-const demo = $("#demo");
-const video = demo.querySelector("video");
-$("#sample").onclick = () => {
-  demo.showModal();
-  if (!video.hasAttribute("src")) video.src = video.dataset.src;
-  video.focus();
-  video.play().catch(() => {
-    // Keep native playback controls available if autoplay is restricted.
-  });
-};
-new MutationObserver(() => {
-  if (demo.open) return;
-  video.pause();
-  if (video.readyState) video.currentTime = 0;
-}).observe(demo, { attributes: true, attributeFilter: ["open"] });
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) video.pause();
+const video = $("#overview");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let previewPending = !reducedMotion.matches && !navigator.connection?.saveData;
+let inView = false;
+function updatePreview() {
+  if (
+    document.pictureInPictureElement === video ||
+    document.fullscreenElement === video
+  )
+    return;
+  if (!inView || document.hidden || viewer.open) {
+    video.pause();
+    return;
+  }
+  if (previewPending && video.paused && !reducedMotion.matches) {
+    previewPending = false;
+    video.play().catch(() => {
+      // Browsers may require a gesture. The native controls stay available.
+    });
+  }
+}
+video.addEventListener(
+  "play",
+  () => {
+    previewPending = false;
+  },
+  { once: true },
+);
+new IntersectionObserver(
+  ([entry]) => {
+    inView = entry.isIntersecting && entry.intersectionRatio >= 0.18;
+    updatePreview();
+  },
+  { threshold: [0, 0.18, 0.5] },
+).observe(video);
+document.addEventListener("visibilitychange", updatePreview);
+video.addEventListener("ended", () => {
+  // Restore the cover instead of leaving a black final frame.
+  if (!document.fullscreenElement && !document.pictureInPictureElement)
+    video.load();
 });
 
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
