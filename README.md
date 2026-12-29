@@ -2,7 +2,7 @@
 
 ProVisio допомагає вести показ під час богослужіння. На ноутбуці ви бачите бібліотеку, слайди й керування звуком. На проєкторі з’являється лише те, що ви вибрали для залу.
 
-[Завантажити інсталятор для Windows x64](https://github.com/ProVisioApp/provisioapp.github.io/releases/download/v2.1.3/ProVisio-Setup-2.1.3-x64.exe) · [Подивитися демо](https://provisioapp.github.io/) · [Історія версій](https://github.com/ProVisioApp/provisioapp.github.io/releases)
+[Завантажити інсталятор для Windows x64](https://github.com/ProVisioApp/provisioapp.github.io/releases/download/v2.1.3/ProVisio-Setup-2.1.3-x64.exe) · [Переглянути відео](https://provisioapp.github.io/ProVisio-Epic-30s.mp4) · [Історія версій](https://github.com/ProVisioApp/provisioapp.github.io/releases)
 
 ![Підготовка показу пісні в ProVisio](docs/slides.png)
 

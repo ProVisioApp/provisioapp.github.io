@@ -193,9 +193,7 @@ footer a,
 .modes,
 #tabs,
 .paths,
-.bar,
-.controls,
-.film {
+.bar {
   display: flex;
   align-items: center;
 }
@@ -258,8 +256,7 @@ footer svg {
 }
 .theme,
 .hamburger,
-.close,
-.controls button {
+.close {
   display: grid;
   place-items: center;
   width: 40px;
@@ -831,100 +828,22 @@ dialog::backdrop {
   color: white;
   width: min(95vw, 1040px, 135dvh);
 }
-.controls button:hover:not(:disabled) {
-  background: #fff2;
-}
-.slide {
+#demo video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: calc(95dvh - 100px);
   background: black;
-  isolation: isolate;
-  overflow: hidden;
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16/9;
-  border-radius: 9px;
-  container-type: inline-size;
+  border-radius: 8px;
 }
-.slide:fullscreen {
-  cursor: zoom-out;
-  outline: none;
+#demo video:fullscreen {
+  max-height: none;
   border-radius: 0;
-  width: 100%;
-  height: 100%;
-}
-.slide img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.7;
-  z-index: -1;
-}
-.slide p {
-  padding: 3%;
-  font-size: 7cqw;
-  font-weight: 800;
-  text-align: center;
-  white-space: pre-line;
-  line-height: 1.28;
-  text-shadow: 0 2px 9px #000b;
-}
-.slide p.lyric {
-  font-size: 4.2cqw;
-}
-.controls {
-  position: relative;
-  justify-content: center;
-  margin-top: 10px;
-  gap: 4px;
-}
-#counter,
-.full {
-  position: absolute;
-}
-#counter {
-  left: 6px;
-  font-variant-numeric: tabular-nums;
-}
-.full {
-  right: 0;
-}
-.controls svg {
-  width: 20px;
-}
-#play.playing .lucide-play,
-#play:not(.playing) .lucide-pause,
-.full .lucide-minimize {
-  display: none;
-}
-.film {
-  gap: 8px;
-  justify-content: center;
-  margin-top: 12px;
-}
-.film button {
-  background-position: center;
-  background-size: cover;
-  width: min(17%, 110px);
-  aspect-ratio: 16/9;
-  border-radius: 6px;
-  opacity: 0.57;
-}
-.film button[aria-pressed="true"] {
-  outline: 2px solid #c1baff;
-  outline-offset: 2px;
-  opacity: 1;
 }
 @keyframes enter {
   from {
     opacity: 0;
     transform: translateY(10px);
-  }
-}
-@keyframes fade {
-  from {
-    opacity: 0.12;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -945,13 +864,9 @@ dialog::backdrop {
     animation: enter 0.72s 0.25s both;
   }
   dialog[open],
-  .swap:not(.slide),
+  .swap,
   .paths ~ div:not([hidden]) {
     animation: enter 0.32s both;
-  }
-  .slide.swap img,
-  .slide.swap p {
-    animation: fade 0.46s ease;
   }
 }
 @media (max-width: 940px) {
@@ -1224,15 +1139,6 @@ dialog::backdrop {
   dialog {
     padding: 10px;
     border-radius: 14px;
-  }
-  .film {
-    margin-bottom: 7px;
-  }
-  .controls {
-    font-size: 13px;
-  }
-  .controls button {
-    width: 34px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

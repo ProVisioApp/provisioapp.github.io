@@ -134,106 +134,23 @@ window.addEventListener("hashchange", expandFAQ);
 $('a[href="#integrity"]').onclick = () => {
   $("#integrity").open = true;
 };
-const demo = $("#demo"),
-  track = $(".film"),
-  play = $("#play"),
-  full = $(".full");
-const scenes = [
-  [1, "Новий день"],
-  [3, "Промінь ранковий торкається вікон,\nТиша спадає з розбуджених вулиць."],
-  [5, "Ми відкриваємо день для добра,\nКожна хвилина для нього пора."],
-  [2, "За новий день ми дякуємо Тобі.\nМир і любов нехай живуть у нас."],
-  [4, "Мир вам!"],
-];
-let idx = 0,
-  autoplay;
-function pause() {
-  clearTimeout(autoplay);
-  autoplay = undefined;
-  play.setAttribute("aria-label", "Автопоказ");
-  play.classList.remove("playing");
-}
-function jump(n, automatic = false) {
-  if (!automatic) pause();
-  idx = Math.min(Math.max(n, 0), scenes.length - 1);
-  const [id, line] = scenes[idx];
-  $(".slide img").src = "scene" + id + ".jpg";
-  $(".slide p").textContent = line;
-  $(".slide p").classList.toggle("lyric", line.includes("\n"));
-  refresh($(".slide"));
-  $("#counter").textContent = idx + 1 + " / " + scenes.length;
-  $(".previous").disabled = idx === 0;
-  $(".next").disabled = idx === scenes.length - 1;
-  Array.from(track.children).forEach((el, j) =>
-    el.setAttribute("aria-pressed", String(idx === j)),
-  );
-}
-scenes.forEach(([picture, label], i) => {
-  const b = document.createElement("button");
-  b.setAttribute("aria-label", "Слайд " + (i + 1) + ". " + label);
-  b.style.backgroundImage = "url(scene" + picture + ".jpg)";
-  b.onclick = () => jump(i);
-  track.append(b);
-});
-function advance() {
-  if (idx === scenes.length - 1) {
-    pause();
-    return;
-  }
-  autoplay = setTimeout(() => {
-    jump(idx + 1, true);
-    advance();
-  }, 5000);
-}
-play.onclick = () => {
-  if (autoplay) {
-    pause();
-    return;
-  }
-  if (idx === scenes.length - 1) jump(0);
-  play.classList.add("playing");
-  play.setAttribute("aria-label", "Пауза");
-  advance();
-};
+const demo = $("#demo");
+const video = demo.querySelector("video");
 $("#sample").onclick = () => {
-  jump(0);
   demo.showModal();
-  play.focus();
+  if (!video.hasAttribute("src")) video.src = video.dataset.src;
+  video.focus();
+  video.play().catch(() => {
+    // Keep native playback controls available if autoplay is restricted.
+  });
 };
-$(".previous").onclick = () => jump(idx - 1);
-$(".next").onclick = () => jump(idx + 1);
-demo.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-    e.preventDefault();
-    jump(idx + (e.key === "ArrowRight" ? 1 : -1));
-  }
-});
-if (!document.fullscreenEnabled) full.hidden = true;
-full.onclick = async () => {
-  try {
-    if (document.fullscreenElement) await document.exitFullscreen();
-    else await $(".slide").requestFullscreen();
-  } catch {
-    full.hidden = true;
-  }
-};
-document.addEventListener("fullscreenchange", () => {
-  if (document.fullscreenElement) {
-    document.fullscreenElement.focus();
-    document.fullscreenElement.onkeydown = (e) => {
-      if (e.key === " ") {
-        e.preventDefault();
-        play.click();
-      }
-    };
-  } else play.focus({ preventScroll: true });
-});
-document.querySelector(".slide").onclick = () => {
-  if (document.fullscreenElement) document.exitFullscreen();
-};
-demo.onclose = pause;
+new MutationObserver(() => {
+  if (demo.open) return;
+  video.pause();
+  if (video.readyState) video.currentTime = 0;
+}).observe(demo, { attributes: true, attributeFilter: ["open"] });
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) pause();
+  if (document.hidden) video.pause();
 });
 
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
