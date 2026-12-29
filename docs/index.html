@@ -11,7 +11,7 @@
       name="description"
       content="Показуйте тексти пісень, біблійні вірші й відео на другому екрані. ProVisio працює на Windows без інтернету."
     />
-    <link rel="icon" href="icon.png?v=01c" />
+    <link rel="icon" href="epic-ii/icon.png" />
     <link
       rel="preload"
       href="cyrillic.woff2"
@@ -20,15 +20,15 @@
       crossorigin
     />
     <script src="theme.js?v=general212"></script>
-    <link rel="stylesheet" href="style.css?v=epic-ii" />
-    <script defer src="app.js?v=epic-ii"></script>
+    <link rel="stylesheet" href="style.css?v=abr1" />
+    <script defer src="app.js?v=abr1"></script>
     <script defer src="feedback.js?v=general212"></script>
   </head>
   <body id="top">
     <div class="scenery" aria-hidden="true"><div class="stars"></div></div>
     <header class="wrap mast">
       <a class="brand" href="#top"
-        ><img src="icon.png?v=01c" alt="" width="38" height="38" />ProVisio</a
+        ><img src="epic-ii/icon.png" alt="" width="38" height="38" />ProVisio</a
       >
       <nav id="navigation" aria-label="На сторінці">
         <a href="#features">Можливості</a>
@@ -197,8 +197,8 @@
             preload="none"
             width="1920"
             height="1080"
-            poster="epic-cover.jpg?v=epic-ii"
-            src="ProVisio-Epic-30s.mp4?v=epic-ii"
+            poster="epic-ii/cover.jpg"
+            src="epic-ii/fallback.mp4"
             aria-label="ProVisio Epic II. Показ пісень, біблійних віршів і медіа за 30 секунд"
           >
             <a href="ProVisio-Epic-30s.mp4?v=epic-ii">Відео про ProVisio</a>
@@ -299,7 +299,8 @@
         <div class="showcase">
           <button class="frame" aria-label="Збільшити знімок програми">
             <img
-              src="slides.png?v=general212"
+              src="epic-ii/thumb.jpg"
+              fetchpriority="low"
               alt="Показ пісні у ProVisio"
               width="1440"
               height="910"
@@ -408,10 +409,20 @@
         <figure class="displays">
           <div class="devices" aria-hidden="true">
             <div class="projector">
-              <img src="scene1.jpg" alt="" loading="lazy" /><b>Новий день</b>
+              <img
+                src="epic-ii/scene.jpg"
+                fetchpriority="low"
+                alt=""
+                loading="lazy"
+              /><b>Новий день</b>
             </div>
             <div class="laptop">
-              <img src="slides.png?v=general212" alt="" loading="lazy" />
+              <img
+                src="epic-ii/thumb.jpg"
+                fetchpriority="low"
+                alt=""
+                loading="lazy"
+              />
             </div>
           </div>
           <figcaption>
@@ -553,7 +564,7 @@
     </main>
     <footer class="wrap">
       <a class="brand" href="#top"
-        ><img src="icon.png?v=01c" alt="" width="30" height="30" />ProVisio</a
+        ><img src="epic-ii/icon.png" alt="" width="30" height="30" />ProVisio</a
       >
       <a
         href="https://github.com/ProVisioApp/provisioapp.github.io/releases"
@@ -611,7 +622,12 @@
           </svg>
         </button>
       </div>
-      <img src="slides.png?v=general212" alt="Показ слайдів" />
+      <img
+        src="epic-ii/thumb.jpg"
+        fetchpriority="low"
+        loading="lazy"
+        alt="Показ слайдів"
+      />
       <div class="caption" aria-live="polite"></div>
     </dialog>
   </body>

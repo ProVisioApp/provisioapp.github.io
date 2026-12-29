@@ -78,6 +78,18 @@ function show(i) {
   tabs.children[i].focus({ preventScroll: true });
 }
 
+// Keep full-size gallery images off the video startup path.
+const galleryImage = $(".frame img");
+const nearGallery = new IntersectionObserver(
+  ([entry], observer) => {
+    if (entry.intersectionRatio < 0.35) return;
+    observer.disconnect();
+    if (galleryImage.getAttribute("src") === "epic-ii/thumb.jpg")
+      galleryImage.src = "epic-ii/slides.jpg";
+  },
+  { threshold: 0.35 },
+);
+nearGallery.observe(galleryImage);
 $(".frame").onclick = () => show(current);
 viewer.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
@@ -163,9 +175,105 @@ function matchLight() {
 }
 video.addEventListener("timeupdate", matchLight);
 
+// A playable progressive source is already in the HTML for unsupported browsers.
+function adaptivePreview(video, reducedMotion) {
+  const manifest = "epic-ii/master.m3u8";
+  const fallback = video.src;
+  let engine;
+  let requested = false;
+  let switched = false;
+  const supportsNative = !!video.canPlayType("application/vnd.apple.mpegurl");
+  const useHlsJs = window.MediaSource?.isTypeSupported(
+    'video/mp4; codecs="avc1.64001e, mp4a.40.2"',
+  );
+  const native = !useHlsJs && supportsNative;
+  // Do not request any stream files on a metered connection with Save-Data.
+  if (
+    reducedMotion.matches ||
+    navigator.connection?.saveData ||
+    location.protocol === "file:" ||
+    (!native && !useHlsJs)
+  )
+    return;
+
+  function recover() {
+    if (switched) return;
+    switched = true;
+    const at = video.ended ? 0 : video.currentTime;
+    const resume = requested && inView && !document.hidden && !viewer.open;
+    video.removeEventListener("error", recover);
+    engine?.destroy();
+    video.src = fallback;
+    if (at > 0) video.currentTime = at;
+    if (resume) video.play().catch(() => {});
+  }
+  function start() {
+    if (native) {
+      video.addEventListener("error", recover, { once: true });
+      video.src = manifest;
+    } else {
+      if (!window.Hls?.isSupported()) return recover();
+      try {
+        engine = new window.Hls({
+          startLevel: 0,
+          capLevelToPlayerSize: true,
+          capLevelOnFPSDrop: true,
+          maxBufferLength: 6,
+          maxMaxBufferLength: 8,
+          maxBufferSize: 200000,
+          abrEwmaFastVoD: 1.4,
+          abrEwmaSlowVoD: 4,
+          abrBandWidthFactor: 0.82,
+          abrBandWidthUpFactor: 0.7,
+          startFragPrefetch: true,
+          enableWorker: false,
+        });
+        engine.on(window.Hls.Events.ERROR, (_, data) => {
+          if (data.fatal) recover();
+        });
+        engine.loadSource(manifest);
+        engine.attachMedia(video);
+      } catch {
+        recover();
+      }
+    }
+  }
+  // Preserve pause state if a stream fails mid-playback.
+  video.addEventListener("play", () => {
+    requested = true;
+  });
+  video.addEventListener("pause", () => {
+    requested = false;
+  });
+  video.addEventListener("ended", () => {
+    requested = false;
+  });
+  const library = native
+    ? Promise.resolve()
+    : new Promise((resolve) => {
+        const js = document.createElement("script");
+        js.src = "epic-ii/hls.light.min.js";
+        js.fetchPriority = "high";
+        const timeout = setTimeout(resolve, 6500);
+        js.onload = js.onerror = () => {
+          clearTimeout(timeout);
+          resolve();
+        };
+        document.head.append(js);
+      });
+  return library.then(() => start);
+}
+
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let previewPending = !reducedMotion.matches && !navigator.connection?.saveData;
 let inView = false;
+let startStream;
+const ready = adaptivePreview(video, reducedMotion);
+if (ready)
+  ready.then((start) => {
+    startStream = start;
+    updatePreview();
+  });
 function updatePreview() {
   if (
     document.pictureInPictureElement === video ||
@@ -177,7 +285,9 @@ function updatePreview() {
     return;
   }
   if (previewPending && video.paused && !reducedMotion.matches) {
+    if (ready && !startStream) return;
     previewPending = false;
+    startStream?.();
     video.play().catch(() => {
       // Browsers may require a gesture. The native controls stay available.
     });
@@ -199,10 +309,8 @@ new IntersectionObserver(
 ).observe(video);
 document.addEventListener("visibilitychange", updatePreview);
 video.addEventListener("ended", () => {
+  // Leave the media source attached for replay.
   video.parentElement.removeAttribute("data-light");
-  // Restore the cover instead of leaving a black final frame.
-  if (!document.fullscreenElement && !document.pictureInPictureElement)
-    video.load();
 });
 
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
