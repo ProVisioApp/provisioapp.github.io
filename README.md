@@ -1,10 +1,12 @@
 # ProVisio для Windows
 
-ProVisio допомагає вести показ під час богослужіння. На ноутбуці ви бачите бібліотеку, слайди й керування звуком. На проєкторі з’являється лише те, що ви вибрали для залу.
+Під час богослужіння ви керуєте слайдами й музикою з ноутбука. На екрані в залі видно лише те, що ви вибрали для показу.
 
-[Завантажити інсталятор для Windows x64](https://github.com/ProVisioApp/provisioapp.github.io/releases/download/v2.1.3/ProVisio-Setup-2.1.3-x64.exe) · [Переглянути відео](https://provisioapp.github.io/ProVisio-Epic-30s.mp4) · [Історія версій](https://github.com/ProVisioApp/provisioapp.github.io/releases)
+[Завантажити інсталятор для Windows x64](https://github.com/ProVisioApp/provisioapp.github.io/releases/download/v2.1.3/ProVisio-Setup-2.1.3-x64.exe) · [Сайт ProVisio](https://provisioapp.github.io/) · [Історія версій](https://github.com/ProVisioApp/provisioapp.github.io/releases)
 
-![Підготовка показу пісні в ProVisio](docs/slides.png)
+[![ProVisio Epic II. На ноутбуці видно всі слайди, а в залі напис «Мир вам!»](docs/epic-cover.jpg)](https://provisioapp.github.io/ProVisio-Epic-30s.mp4?v=epic-ii)
+
+[Дивитися ProVisio Epic II · 30 с](https://provisioapp.github.io/ProVisio-Epic-30s.mp4?v=epic-ii) · [Завантажити відео з GitHub](https://github.com/ProVisioApp/provisioapp.github.io/raw/refs/heads/main/docs/ProVisio-Epic-30s.mp4) (MP4, 33 МБ)
 
 ## Перед першим показом
 

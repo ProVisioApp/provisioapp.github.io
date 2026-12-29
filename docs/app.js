@@ -21,18 +21,18 @@ const modes = [
   ["slides", $(".desc h2").textContent, $(".desc p").textContent],
   [
     "editor",
-    "Один шаблон для кількох пісень",
-    "Змінюйте шрифт, розташування тексту та фон. Збережіть оформлення як шаблон, щоб застосувати його до наступної пісні.",
+    "Оформлення пісень",
+    "Виберіть фон, шрифт і місце для тексту. Збережіть оформлення як шаблон, щоб не налаштовувати все заново для кожної пісні.",
   ],
   [
     "bible",
     "Кілька віршів на екрані",
-    "Введіть назву книги. Затисніть Ctrl, щоб вибрати окремі вірші, або Shift для кількох поспіль. Текст підлаштується під екран. Гортайте вірші стрілками. Щоб знову показати уривок, двічі клацніть його в історії.",
+    "Почніть вводити назву книги. Щоб вибрати окремі вірші, утримуйте Ctrl, а для кількох поспіль натисніть Shift. Текст підлаштується під екран. Гортайте вірші стрілками. Щоб знову показати уривок, двічі клацніть його в історії.",
   ],
   [
     "timer",
     "Відлік до початку служіння",
-    "Вкажіть, скільки часу залишилося до початку. Виберіть розмір цифр і місце для таймера в центрі або в куті екрана. Якщо до початку менше години, видно лише хвилини й секунди. На нулі таймер зупиниться.",
+    "Вкажіть, скільки часу залишилося до служіння. Розмістіть таймер у центрі або в куті екрана й підберіть розмір цифр. Коли залишиться менше години, буде видно лише хвилини й секунди. Відлік зупиниться на 00:00.",
   ],
 ];
 const viewer = $("#viewer"),
@@ -136,6 +136,33 @@ $('a[href="#integrity"]').onclick = () => {
   $("#integrity").open = true;
 };
 const video = $("#overview");
+// Follow the lighting cues in Epic II without sampling or re-rendering video frames.
+const lights = [
+  [0, "blue"],
+  [4, "dawn"],
+  [7, "blue"],
+  [10, "lake"],
+  [12, "blue"],
+  [15, "violet"],
+  [18, "lake"],
+  [20.35, "dawn"],
+  [26, "violet"],
+];
+function matchLight() {
+  if (reducedMotion.matches || video.ended) {
+    video.parentElement.removeAttribute("data-light");
+    return;
+  }
+  let tone = lights[0][1];
+  for (const [at, color] of lights) {
+    if (video.currentTime < at) break;
+    tone = color;
+  }
+  if (video.parentElement.dataset.light !== tone)
+    video.parentElement.dataset.light = tone;
+}
+video.addEventListener("timeupdate", matchLight);
+
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let previewPending = !reducedMotion.matches && !navigator.connection?.saveData;
 let inView = false;
@@ -172,6 +199,7 @@ new IntersectionObserver(
 ).observe(video);
 document.addEventListener("visibilitychange", updatePreview);
 video.addEventListener("ended", () => {
+  video.parentElement.removeAttribute("data-light");
   // Restore the cover instead of leaving a black final frame.
   if (!document.fullscreenElement && !document.pictureInPictureElement)
     video.load();
