@@ -23,6 +23,7 @@
     <link rel="stylesheet" href="style.css?v=abr1" />
     <script defer src="app.js?v=abr2"></script>
     <script defer src="feedback.js?v=general212"></script>
+    <script defer src="visits.js?v=1"></script>
   </head>
   <body id="top">
     <div class="scenery" aria-hidden="true"><div class="stars"></div></div>
@@ -176,6 +177,7 @@
           <div class="actions">
             <a
               class="primary download"
+              data-install="main"
               href="https://github.com/ProVisioApp/provisioapp.github.io/releases/download/v2.1.3/ProVisio-Setup-2.1.3-x64.exe"
               ><svg viewBox="0 0 20 20" aria-hidden="true">
                 <path
@@ -344,6 +346,7 @@
               <a
                 href="https://github.com/ProVisioApp/provisioapp.github.io/releases/download/v2.1.3/ProVisio-Setup-2.1.3-x64.exe"
                 class="inline download"
+                data-install="first"
                 >Завантажте інсталятор
                 <svg
                   width="20"
@@ -379,6 +382,7 @@
               Якщо у вас 2.0.0, закрийте ProVisio й
               <a
                 class="inline download"
+                data-install="update"
                 href="https://github.com/ProVisioApp/provisioapp.github.io/releases/download/v2.1.3/ProVisio-Setup-2.1.3-x64.exe"
                 >запустіть новий інсталятор
                 <svg
@@ -494,6 +498,20 @@
               У параметрах Windows відкрийте «Програми» → «Інстальовані
               програми» → ProVisio → «Видалити». Бібліотека залишиться на
               комп’ютері.
+            </p>
+          </details>
+          <details>
+            <summary>Яку статистику збирає сайт?</summary>
+            <p>
+              Ми рахуємо перегляди сторінки й натискання на посилання для
+              завантаження. У звіті бачимо країну, тип пристрою та звідки
+              прийшли відвідувачі. Повних адрес сторінок у звіті немає.
+            </p>
+            <p>
+              Щоб приблизно порахувати відвідувачів, лічильник на Cloudflare
+              обробляє IP-адресу й тип пристрою. Він не зберігає IP-адрес
+              і не використовує файлів cookie. Якщо в браузері ввімкнено
+              Do Not Track або Global Privacy Control, лічильник не працює.
             </p>
           </details>
         </div>
